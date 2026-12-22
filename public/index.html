@@ -4,24 +4,35 @@
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f3eb" />
+    <meta name="theme-color" content="#131512" />
     <script>
-      // Pick the theme before the page paints so it never flashes the wrong one.
-      // Uses the visitor's saved choice if there is one, otherwise the device setting. See src/theme.js.
+      // Dark unless the visitor picked light before. Set before the page paints so it never flashes. See src/theme.js.
       (function () {
-        var theme = 'light';
-        try {
-          var saved = localStorage.getItem('theme');
-          if (saved === 'dark' || saved === 'light') theme = saved;
-          else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
-        } catch (e) {}
+        var theme = 'dark';
+        try { if (localStorage.getItem('theme') === 'light') theme = 'light'; } catch (e) {}
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
+    <link rel="preload" href="%PUBLIC_URL%/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/plex-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* IBM Plex, served from this site. Licence: /fonts/OFL.txt */
+      @font-face { font-family: 'Plex Sans'; src: url('%PUBLIC_URL%/fonts/plex-sans.woff2') format('woff2'); font-weight: 100 700; font-display: swap; }
+      @font-face { font-family: 'Plex Serif'; src: url('%PUBLIC_URL%/fonts/plex-serif-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'Plex Serif'; src: url('%PUBLIC_URL%/fonts/plex-serif-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+      @font-face { font-family: 'Plex Mono'; src: url('%PUBLIC_URL%/fonts/plex-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    </style>
     <meta name="description" content="Nathan Ceci, a Computer Science student in Guelph looking for a first job in IT. My home lab, my projects and how to reach me." />
     <meta property="og:title" content="Nathan Ceci — IT systems, networking &amp; software" />
     <meta property="og:description" content="My home lab, my projects and how to reach me." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nathanceci.com/" />
+    <meta property="og:image" content="https://nathanceci.com/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nathan Ceci, IT systems, networking and software, beside a drawing of his home lab rack and workstation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://nathanceci.com/" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <title>Nathan Ceci — IT systems, networking &amp; software</title>
   </head>

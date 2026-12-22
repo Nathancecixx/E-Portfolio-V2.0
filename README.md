@@ -17,7 +17,8 @@ npm run build                                      # production build
 |---|---|
 | Home lab diagram | `src/Data/lab.js` |
 | Projects | `src/Data/portfolio.js` |
-| Intro and rack photo | `src/Pages/Home.js` |
+| Intro | `src/Pages/Home.js` |
+| Drawing of the rack and workstation | `src/Components/RackElevation/` |
 | About, school and work history | `src/Pages/AboutMe.js` |
 | Contact details | `src/Pages/Contact.js` |
 | Colours and fonts (light and dark) | `src/index.css` |
