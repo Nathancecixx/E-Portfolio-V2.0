@@ -18,7 +18,7 @@
 */
 
 export const lab = {
-  updated: 'November 2026',
+  updated: 'December 2026',
 
   path: [
     { id: 'isp', name: 'Internet', detail: 'My ISP', link: 'Fibre' },
@@ -34,7 +34,7 @@ export const lab = {
       short: 'Personal assistant',
       link: 'Gigabit PoE',
       inRack: true,
-      note: 'A Raspberry Pi running Hermes Agent as my personal assistant. I message it on Discord and it manages my calendar, starts and stops VMs, and checks on the lab for me.',
+      note: 'A Raspberry Pi running Hermes Agent as my personal assistant. I\u00a0message it on Discord and it manages my calendar, starts and stops VMs, and checks on the lab for me.',
     },
     {
       id: 'services-pi',
@@ -53,7 +53,7 @@ export const lab = {
     {
       id: 'proxmox',
       name: 'Proxmox workstation',
-      tag: 'Type 1 hypervisor, 15 VMs and containers',
+      tag: 'Type 1 hypervisor, 15\u00a0VMs and containers',
       short: '15 VMs and containers',
       link: '2.5Gb',
       total: 15,

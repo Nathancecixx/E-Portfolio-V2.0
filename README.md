@@ -30,7 +30,7 @@ npm run build                                      # production build
 The diagram is drawn from `src/Data/lab.js`. The comment at the top of that file explains each field.
 
 - New VM worth showing: add `{ id, name, runs, note }` to a host's `services`.
-- New VM not worth showing: bump the host's `total`. It is counted in "+ N more".
+- New VM not worth showing: bump the host's `total`. It is counted in "and N more".
 - New machine: add `{ id, name, tag, note }` to `hosts`.
 - Change `updated` to the current month.
 

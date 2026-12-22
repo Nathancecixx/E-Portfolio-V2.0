@@ -61,7 +61,7 @@ test('shows the real lab layout from the internet down to the virtual machines',
   const rack = within(diagram).getByRole('group', { name: '10-inch rack' });
   ['Lab switches', 'LilRed', 'Always-on services'].forEach(name => expect(within(rack).getByText(name)).toBeInTheDocument());
   expect(within(rack).queryByText('Proxmox workstation')).not.toBeInTheDocument();
-  // Its cable is named where it leaves the switches.
+  // Its cable starts in the rack. The name sits right above the workstation, like every other link's.
   expect(within(rack).getByText('2.5Gb')).toBeInTheDocument();
   // The prompt sits right above the buttons, in both cards that have them.
   expect(within(diagram).getAllByText('Pick a service to see what it does.')).toHaveLength(2);
@@ -118,8 +118,8 @@ test('features Forge, lists the nine other projects and filters them', () => {
   expect(screen.getByRole('heading', { name: 'Forge' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /Drive Aware on GitHub/i })).toHaveAttribute('href', 'https://github.com/Nathancecixx/Group5F24Backend');
   expect(screen.getByRole('link', { name: /UFC Stats Hub/ })).toHaveAttribute('href', 'https://ufc.nathanceci.com/');
-  // Forge is private, so its card leads to where it runs.
-  expect(within(screen.getByRole('article', { name: 'Forge' })).getByRole('link')).toHaveAttribute('href', '#lab-proxmox');
+  // Forge is private, so its card leads to where it runs, and says so.
+  expect(within(screen.getByRole('article', { name: 'Forge' })).getByRole('link', { name: /home lab/i })).toHaveAttribute('href', '#lab-proxmox');
   pick('Games');
   expect(screen.getAllByRole('article')).toHaveLength(3);
   expect(screen.getByRole('heading', { name: 'Little Wizard' })).toBeInTheDocument();
@@ -130,8 +130,10 @@ test('features Forge, lists the nine other projects and filters them', () => {
 
 test('project pictures reserve their space and no link goes to the old hackathon site', () => {
   render(<Projects />);
-  // A card without links still has the row for them, so the text lines up across a row of cards.
+  // Every card ends with a link, or with the reason there is none, so the text lines up across a row of cards.
   expect(document.querySelectorAll('.project-links')).toHaveLength(10);
+  document.querySelectorAll('.project-links').forEach(links => expect(links).toHaveTextContent(/\w/));
+  expect(within(screen.getByRole('article', { name: 'PingPong Boxing' })).getByText('Needs a VR headset')).toBeInTheDocument();
   screen.getAllByRole('img').forEach(img => {
     expect(img).toHaveAttribute('alt');
     expect(Number(img.getAttribute('width'))).toBeGreaterThan(0);
@@ -146,7 +148,7 @@ test('whole page: navigation, contact links and plain wording', () => {
   const nav = screen.getByRole('navigation', { name: 'Main navigation' });
   within(nav).getAllByRole('link').forEach(link =>
     expect(document.querySelector(link.getAttribute('href'))).toBeInTheDocument());
-  expect(screen.getByRole('link', { name: 'Nceci6042@conestogac.on.ca' })).toHaveAttribute('href', 'mailto:Nceci6042@conestogac.on.ca');
+  expect(screen.getByRole('link', { name: 'nceci6042@conestogac.on.ca' })).toHaveAttribute('href', 'mailto:nceci6042@conestogac.on.ca');
   expect(document.querySelector('a[href^="tel:"]')).not.toBeInTheDocument();
   expect(document.body.textContent).not.toMatch(/993/);
   expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/nathan-ceci/');
@@ -154,13 +156,15 @@ test('whole page: navigation, contact links and plain wording', () => {
   expect(document.body.textContent).not.toMatch(/mindful of the person|practical curiosity|field note|a lot to learn from/i);
   expect(document.body.textContent).not.toMatch(/help from LilRed|helped build|built this site|keep it running/i);
   expect(screen.getByText(/personal assistant\. I message it/i)).toBeInTheDocument();
+  // Real apostrophes, not typewriter ones.
+  expect(document.body.textContent).not.toMatch(/\w'\w/);
   const ids = Array.from(document.querySelectorAll('[id]'), el => el.id);
   expect(new Set(ids).size).toBe(ids.length);
 });
 
 test('the facts lead with the degree and the job titles, and end with work', () => {
   render(<AboutMe />);
-  expect(screen.getAllByRole('heading', { level: 3 }).map(heading => heading.textContent)).toEqual(['Education', 'Systems and networking', 'Languages', 'Work']);
+  expect(screen.getAllByRole('heading', { level: 3 }).map(heading => heading.textContent)).toEqual(['Education', 'Systems and networking', 'Programming languages', 'Work']);
   expect(Array.from(document.querySelectorAll('.fact strong'), strong => strong.textContent)).toEqual(['Bachelor of Computer Science', 'Manager', 'Supervisor']);
 });
 
@@ -169,7 +173,7 @@ test('copies the email address for people without a mail app', async () => {
   Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
   render(<Contact />);
   await act(async () => userEvent.click(screen.getByRole('button', { name: 'Copy email address' })));
-  expect(writeText).toHaveBeenCalledWith('Nceci6042@conestogac.on.ca');
+  expect(writeText).toHaveBeenCalledWith('nceci6042@conestogac.on.ca');
   expect(screen.getByRole('button')).toHaveTextContent('Copied');
   delete navigator.clipboard;
 });

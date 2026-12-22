@@ -36,7 +36,7 @@ function Host({ host, selected, onSelect }) {
         )}
       </div>
 
-      <div className="lab-notes" aria-live="polite">
+      <div className={services.length ? 'lab-notes panel' : 'lab-notes'} aria-live="polite">
         {notes.map(({ id, heading, note, show }) => (
           <div key={id} style={{ visibility: show ? 'visible' : 'hidden' }}>
             {heading && <p className="label">{heading}</p>}
@@ -69,7 +69,7 @@ export default function LabExplorer() {
         <div className={`lab${route}`}>
           <figure className="rack-photo">
             <picture>
-              <source media="(max-width: 70rem)" srcSet={rackSquare} width="845" height="855" />
+              <source media="(max-width: 79.99rem)" srcSet={rackSquare} width="845" height="855" />
               <img src={rack} alt="My main home lab rack" width="845" height="1394" loading="lazy" />
             </picture>
             <figcaption className="label">My main home lab rack.</figcaption>

@@ -6,7 +6,7 @@ const matching = filter => portfolioProjects.filter(project => filter === 'All' 
 const Out = ({ href, label, children }) => <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}><span className="link-text">{children}</span> <Arrow to="out" /></a>;
 
 function Project({ project }) {
-  const { id, title, context, description, tech, image, phone, small, github, website, websiteLabel = 'Visit website', inLab } = project;
+  const { id, title, context, description, tech, image, phone, small, github, website, websiteLabel = 'Visit website', inLab, note } = project;
 
   return (
     <article className={project.featured ? 'project featured' : 'project'} aria-labelledby={`project-${id}`}>
@@ -14,10 +14,10 @@ function Project({ project }) {
         {phone ? (
           <div className="shots">
             <picture>
-              <source media="(max-width: 40rem)" srcSet={small} width="780" height="488" />
-              <img src={image} alt={`${title} screenshot`} loading="lazy" width="1600" height="1113" />
+              <source media="(max-width: 40rem)" srcSet={small} width="700" height="520" />
+              <img src={image} alt={`${title} screenshot with sample data`} loading="lazy" width="1600" height="1468" />
             </picture>
-            <img className="phone" src={phone} alt={`${title} on a phone`} loading="lazy" width="468" height="1013" />
+            <img className="phone" src={phone} alt={`${title} on a phone, with sample data`} loading="lazy" width="468" height="1057" />
           </div>
         ) : <img src={image} alt={`${title} screenshot`} loading="lazy" width="1120" height="700" />}
       </div>
@@ -29,11 +29,11 @@ function Project({ project }) {
         <div className="project-copy">
           <p>{description}</p>
           <ul className="project-tech label" aria-label={`${title} technologies`}>{tech.map(name => <li key={name}>{name}</li>)}</ul>
-          {/* The row is there without links too, so the text lines up from one card to the next. */}
           <div className="project-links">
-            {inLab && <a href={`#lab-${inLab}`}><span className="link-text">See where it runs</span> <Arrow to="up" /></a>}
+            {inLab && <a href={`#lab-${inLab}`}><span className="link-text">Runs in my home lab</span> <Arrow to="up" /></a>}
             {github && <Out href={github} label={`View ${title} on GitHub`}>GitHub</Out>}
             {website && <Out href={website} label={`${websiteLabel}: ${title}`}>{websiteLabel}</Out>}
+            {note && <span className="no-link">{note}</span>}
           </div>
         </div>
       </div>

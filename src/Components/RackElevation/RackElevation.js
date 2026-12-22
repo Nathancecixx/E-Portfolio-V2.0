@@ -6,8 +6,9 @@ import Workstation from './Workstation';
   The rack from the front, about one unit to the millimetre, so one rack unit (U) is 44 tall.
   The workstation is a separate tower (Workstation.js), drawn to the same scale and cabled to the 2.5Gb switch.
 
-  The names are `name` and `short` in src/Data/lab.js. Their rows end at y = 102, 204 and 320, so the
-  lines leave the drawing at y = 51, 153 and 262. If a device moves, its line has to move with it.
+  The names are `name` and `short` in src/Data/lab.js. Each one is level with the line that
+  leaves the drawing for it: y = 51, 149.5 and 270.5, or 44, 149.5 and 270.5 on phones. The rows of names in
+  src/App.css match those, so if a device moves, its line and its row move with it.
   Phones have the names on the right and the tower below. Wider screens have the names on the left and the
   tower on the right. Shapes marked `narrow` and `wide` belong to one or the other.
 */
@@ -78,10 +79,10 @@ export default function RackElevation() {
     </a>
   );
   // Lines out to the names. `edge` is the side they are on, and the bracket takes in all four switch panels.
-  const lines = (size, edge, bracket) => (
+  const lines = (size, edge, lift, bracket) => (
     <g className={size}>
-      <path className={mark('rk-line', 'lilred')} d={`M${BAYS[1]} 80V51H${edge}`} />
-      <path className={mark('rk-line', 'services-pi')} d={`M${BAYS[2]} 146v7H${edge}`} />
+      <path className={mark('rk-line', 'lilred')} d={`M${BAYS[1]} 80V${lift}H${edge}`} />
+      <path className={mark('rk-line', 'services-pi')} d={`M${BAYS[2]} 146v3.5H${edge}`} />
       <path className={mark('rk-line', 'switches')} d={bracket} />
     </g>
   );
@@ -92,7 +93,7 @@ export default function RackElevation() {
 
       <svg className="rack" viewBox="-25 0 334 408" role="img" aria-label="Drawing of my home lab rack from the front">
         <defs><pattern id="rack-mesh" width="6.93" height="12" patternUnits="userSpaceOnUse"><path className="rk-hole" d={mesh} /></pattern></defs>
-        <path className="rk-floor wide-only" d="M-25 403.500H309" /><path className="rk-floor narrow-only" d="M-8 403.500H292" />
+        <path className="rk-floor narrow-only" d="M-8 403.500H292" />
         <path className="rk-frame" d="M0 6h284v391h-16v6h-24v-6H40v6H16v-6H0z" />
         <rect className="rk-strip" x="44" y="15" width="196" height="3" />
         <rect className="rk-hole" x="11" y="29" width="262" height="354" />
@@ -138,17 +139,18 @@ export default function RackElevation() {
           <Plate y={313} height={22} screws={[11]} />
           {PATCH.map(x => <Port key={x} x={x} y={324} />)}
 
-          {/* The workstation's cable leaves the 2.5Gb switch behind the short patch leads. */}
-          <path className="rk-cable red wide-only" d="M168 301v1.500q0 5 5 5H283q8 0 8 8V391.900q0 10 10 10H303" />
-          <path className="rk-cable red narrow-only" d="M168 301v1.500q0 5-5 5H-13q-8 0-8 8V408" />
+          {/* The workstation's cable leaves the 2.5Gb switch behind the short patch leads and runs all the way to the
+              workstation's plug, past the edge of this drawing. The space between the two is set in App.css. */}
+          <path className="rk-cable red wide-only" d="M168 301C168 314 184 319 204 322S252 330 268 334C286 338.5 294 346 296 362C298 382 304 401.9 320 401.9H325C341 401.9 344 382 343 354C342 322 335 262 335 218C335 190 339 175 353 175" />
+          <path className="rk-cable red narrow-only" d="M168 301C168 314 150 319 126 322S50 331 22 334.5C-2 337.5-17 343-20 360C-21 366-21 372-21 380V644C-21 657-20 663.9-13 663.9" />
           <Plug x={168} y={299} red />
           {GIGABIT.map((x, i) => <g key={x}><Lead from={x} to={PATCH[i + 2]} y={238} drop={30} /><Plug x={x} y={236} /><Plug x={PATCH[i + 2]} y={268} /></g>)}
           {FAST.slice(0, 4).map((x, i) => <g key={x}><Lead from={x} to={PATCH[i + 3]} y={301} drop={23} /><Plug x={x} y={299} /><Plug x={PATCH[i + 3]} y={324} /></g>)}
         </a>
 
         <Plate y={top(1)} height={44} />
-        {lines('wide-only', -25, 'M-4 210h-6v121h6M-10 262h-15')}
-        {lines('narrow-only', 309, 'M288 210h6v121h-6M294 262h15')}
+        {lines('wide-only', -25, 51, 'M-4 210h-6v121h6M-10 270.5h-15')}
+        {lines('narrow-only', 309, 44, 'M288 210h6v121h-6M294 270.5h15')}
 
         {/* The gigabit switch powers the Pis over their network cables, which pass in front of the lines above. */}
         <g className="rk-over">

@@ -14,8 +14,8 @@ import boxing from '../Resources/Images/projects/boxing.webp';
 // To add a project: add an entry here. `category` must be one of the filters after "All".
 // Pictures are 16:10, ideally 1120x700. Any other shape is cropped from the bottom or the sides.
 // `inLab` links to a machine in src/Data/lab.js, for projects with no public site or code.
-// `featured` gives one project the large card at the top. `phone` is its second picture, and `small` (780x488)
-// replaces both on phones.
+// `featured` gives one project the large card at the top. `phone` is its second picture, and `small` (700x520)
+// replaces both on phones. `note` takes the place of the links when there is nothing to open.
 export const filters = ['All', 'Software', 'Games'];
 
 export const portfolioProjects = [
@@ -26,7 +26,7 @@ export const portfolioProjects = [
   { id: 'encrypterizer', title: 'Encrypterizer', category: 'Software', context: 'First-year project', description: 'A command-line file encryption tool built with three teammates. We wrote the tests first and built it one module at a time.', tech: ['C', 'C++', 'Unit testing'], image: encrypterizer, github: 'https://github.com/Nathancecixx/Encrypterizer' },
   { id: 'elo-engineer', title: 'Elo Engineer', category: 'Software', context: 'Personal project', description: 'A Discord bot for gaming servers with player stats, music playback and a squad builder.', tech: ['Python', 'discord.py'], image: elo, github: 'https://github.com/Nathancecixx/EloEngineer' },
   { id: 'ufc-stats', title: 'UFC Stats Hub', category: 'Software', context: 'Personal project', description: 'A site for UFC fighter stats and upcoming events. React and Material UI, pulling data from a REST API.', tech: ['React', 'Material UI', 'REST API'], image: ufc, website: 'https://ufc.nathanceci.com/' },
-  { id: 'boxing', title: 'PingPong Boxing', category: 'Games', context: 'VARLab game jam, winter 2025', description: 'Ping pong crossed with boxing, in VR. Built with a team in Unity, C# and Blender.', tech: ['Unity', 'C#', 'Blender'], image: boxing },
-  { id: 'little-wizard', title: 'Little Wizard', category: 'Games', context: 'VARLab game jam, fall 2024', description: 'A four-day jam with six classmates. I was the only one who had used Godot before, so I got the team up to speed on it.', tech: ['Godot', 'GDScript', 'Aseprite'], image: wizard, website: 'https://nathanceci.itch.io/little-wizard', websiteLabel: 'Play on itch.io' },
-  { id: 'bitnbyte', title: 'BitNByte', category: 'Games', context: 'VARLab game jam, winter 2024', description: 'My first game jam. Nine of us learned Godot from scratch and shipped a game in four days.', tech: ['Godot', 'GDScript', 'C#'], image: bitNByte, website: 'https://gareth-simplestudios.itch.io/bit-and-byte', websiteLabel: 'Play on itch.io' },
+  { id: 'boxing', title: 'PingPong Boxing', category: 'Games', context: 'VARLab game\u00a0jam, winter\u00a02025', description: 'Ping pong crossed with boxing, in VR. Built with a team in Unity, C# and Blender.', tech: ['Unity', 'C#', 'Blender'], image: boxing, note: 'Needs a VR headset' },
+  { id: 'little-wizard', title: 'Little Wizard', category: 'Games', context: 'VARLab game\u00a0jam, fall\u00a02024', description: 'A four-day jam with six classmates. I was the only one who had used Godot before, so I got the team up to speed on it.', tech: ['Godot', 'GDScript', 'Aseprite'], image: wizard, website: 'https://nathanceci.itch.io/little-wizard', websiteLabel: 'Play on itch.io' },
+  { id: 'bitnbyte', title: 'BitNByte', category: 'Games', context: 'VARLab game\u00a0jam, winter\u00a02024', description: 'My first game jam. Nine of us learned Godot from scratch and shipped a game in four days.', tech: ['Godot', 'GDScript', 'C#'], image: bitNByte, website: 'https://gareth-simplestudios.itch.io/bit-and-byte', websiteLabel: 'Play on itch.io' },
 ];

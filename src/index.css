@@ -31,6 +31,7 @@
   --led: #93dc7c;
   --led-amber: #f4b350;
   --cable: #b9baac;
+  --cable-red: var(--accent);
   --fan-blue: #6db4dc;
   --fan-green: #bcd66b;
 
@@ -73,6 +74,7 @@
   --rack-hole: #10120e;
   --rack-metal: #a3a999;
   --cable: #d8d8ca;
+  --cable-red: #d0593f;
   color-scheme: light;
 }
 
