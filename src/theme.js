@@ -1,48 +1,29 @@
 import { useEffect, useState } from 'react';
 
-// The visitor's choice is saved under this key. public/index.html reads the same key
-// before the page paints, so keep the two in step.
+// Dark is the default for everyone. Only a choice of light is saved, and going back to dark clears it.
+// public/index.html reads the same key before the page paints, so keep the two in step.
 const KEY = 'theme';
-const COLOURS = { light: '#f6f3eb', dark: '#171916' };
+const COLOURS = { dark: '#131512', light: '#f5f2ea' };
 
-const deviceQuery = () => (window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null);
-const deviceTheme = () => (deviceQuery()?.matches ? 'dark' : 'light');
-
-function savedChoice() {
+function savedTheme() {
   try {
-    const value = localStorage.getItem(KEY);
-    return value === 'dark' || value === 'light' ? value : null;
+    return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark';
   } catch {
-    return null;
+    return 'dark';
   }
 }
 
-function saveChoice(choice) {
+function saveTheme(theme) {
   try {
-    if (choice) localStorage.setItem(KEY, choice);
+    if (theme === 'light') localStorage.setItem(KEY, theme);
     else localStorage.removeItem(KEY);
   } catch {
     // Storage can be blocked (private browsing). The choice still applies for this visit.
   }
 }
 
-// Follows the device setting unless the visitor has picked a theme.
 export function useTheme() {
-  const [choice, setChoice] = useState(savedChoice);
-  const [device, setDevice] = useState(deviceTheme);
-  const theme = choice || device;
-
-  useEffect(() => {
-    const query = deviceQuery();
-    if (!query) return undefined;
-    const onChange = event => setDevice(event.matches ? 'dark' : 'light');
-    if (query.addEventListener) query.addEventListener('change', onChange);
-    else query.addListener(onChange);
-    return () => {
-      if (query.removeEventListener) query.removeEventListener('change', onChange);
-      else query.removeListener(onChange);
-    };
-  }, []);
+  const [theme, setTheme] = useState(savedTheme);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -51,10 +32,8 @@ export function useTheme() {
 
   const toggle = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
-    // Choosing what the device already uses means "follow the device" again.
-    const nextChoice = next === device ? null : next;
-    setChoice(nextChoice);
-    saveChoice(nextChoice);
+    setTheme(next);
+    saveTheme(next);
   };
 
   return [theme, toggle];

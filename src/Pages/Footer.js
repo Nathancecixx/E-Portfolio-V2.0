@@ -1,9 +1,13 @@
+import Arrow from '../Components/Arrow/Arrow';
+
 export default function Footer() {
   return (
-    <footer className="site-footer section-shell">
-      <a className="wordmark" href="#home">Nathan Ceci<span aria-hidden="true">.</span></a>
-      <p>Built with React.</p>
-      <a className="text-link" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+    <footer className="site-footer">
+      <div className="shell">
+        <a className="wordmark" href="#home">Nathan Ceci<span aria-hidden="true">.</span></a>
+        <p className="label">Built with React.</p>
+        <a className="to-top" href="#home">Back to top <Arrow to="up" /></a>
+      </div>
     </footer>
   );
 }

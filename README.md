@@ -17,7 +17,8 @@ npm run build                                      # production build
 |---|---|
 | Home lab diagram | `src/Data/lab.js` |
 | Projects | `src/Data/portfolio.js` |
-| Intro and rack photo | `src/Pages/Home.js` |
+| Intro | `src/Pages/Home.js` |
+| Drawing of the rack and workstation | `src/Components/RackElevation/` |
 | About, school and work history | `src/Pages/AboutMe.js` |
 | Contact details | `src/Pages/Contact.js` |
 | Colours and fonts (light and dark) | `src/index.css` |
@@ -29,7 +30,7 @@ npm run build                                      # production build
 The diagram is drawn from `src/Data/lab.js`. The comment at the top of that file explains each field.
 
 - New VM worth showing: add `{ id, name, runs, note }` to a host's `services`.
-- New VM not worth showing: bump the host's `total`. It is counted in "+ N more".
+- New VM not worth showing: bump the host's `total`. It is counted in "and N more".
 - New machine: add `{ id, name, tag, note }` to `hosts`.
 - Change `updated` to the current month.
 

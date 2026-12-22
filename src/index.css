@@ -1,53 +1,101 @@
+/*
+  Colours, fonts and text sizes for the whole site.
+  Dark is the default. public/index.html sets data-theme before the page paints and src/theme.js keeps it.
+  Keep every colour in this file. One written straight into App.css would not change with the theme.
+  The fonts themselves are loaded in public/index.html.
+*/
 :root {
-  --paper: #f6f3eb;
-  --ink: #262a26;
-  --muted: #62645b;
-  --rule: #d3d2c6;
-  --accent: #9b3c2b;
-  --accent-hover: #793021;
-  --panel: #eceee5;
-  --line: #8d9982;
-  --lab-label: #4e5849;
-  --lab-faint: #52604c;
-  --media: #e6e5db;
-  --select-bg: #e5c3af;
-  --select-ink: #262a26;
-  --display: Georgia, 'Times New Roman', serif;
-  --body: 'Trebuchet MS', 'Segoe UI', sans-serif;
-  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  color-scheme: light;
-}
-/* Dark theme. data-theme is set in public/index.html before first paint, then kept by src/theme.js. */
-:root[data-theme='dark'] {
-  --paper: #171916;
-  --ink: #e9e6dc;
-  --muted: #a5a699;
-  --rule: #42463c;
-  --accent: #e2745d;
-  --accent-hover: #ec907c;
-  --panel: #1e211c;
-  --line: #717d68;
-  --lab-label: #adb7a5;
-  --lab-faint: #909b88;
-  --media: #22251f;
+  --paper: #131512;
+  --band: #1a1d18;
+  --card: #22261f;
+  --control: #2e332a;
+  --ink: #ece9df;
+  --muted: #a9ab9e;
+  --rule: #32372e;
+  --line: #6b7560;
+  --accent: #e8795f;
+  --accent-hover: #f29a85;
+  --on-accent: #131512;
+  --close: #9b3c2b;
+  --on-close: #fdf8ee;
   --select-bg: #7a3525;
-  --select-ink: #f6f3eb;
+  --select-ink: #fdf8ee;
+
+  /* Rack drawing */
+  --rack-frame: #363c32;
+  --rack-plate: #23271f;
+  --rack-edge: #4b5443;
+  --rack-hole: #0a0b09;
+  --rack-metal: #8d9484;
+  --rack-board: #3f8a5c;
+  --led: #93dc7c;
+  --led-amber: #f4b350;
+  --cable: #b9baac;
+  --cable-red: var(--accent);
+  --fan-blue: #6db4dc;
+  --fan-green: #bcd66b;
+
+  --display: 'Plex Serif', Georgia, serif;
+  --body: 'Plex Sans', system-ui, sans-serif;
+  --mono: 'Plex Mono', ui-monospace, Consolas, monospace;
+
+  /* The only six text sizes. The smallest is 13px. */
+  --t-1: .8125rem;
+  --t-2: .9375rem;
+  --t-3: 1.0625rem;
+  --t-4: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  --t-5: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+  --t-6: clamp(2.9rem, 1.2rem + 4.9vw, 4.25rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --space: clamp(3.5rem, 7vw, 6.5rem);
+  --bar: 4.25rem;
+  --pinned: var(--bar);
   color-scheme: dark;
 }
+:root[data-theme='light'] {
+  --paper: #f5f2ea;
+  --band: #eae8dd;
+  --card: #fffdf8;
+  --control: #f1efe5;
+  --ink: #23261f;
+  --muted: #5a5d53;
+  --rule: #d3d1c4;
+  --line: #7b8670;
+  --accent: #9b3c2b;
+  --accent-hover: #7b2f21;
+  --on-accent: #fffdf8;
+  --select-bg: #e5c3af;
+  --select-ink: #23261f;
+
+  --rack-frame: #454c3f;
+  --rack-plate: #2d3229;
+  --rack-edge: #5d6654;
+  --rack-hole: #10120e;
+  --rack-metal: #a3a999;
+  --cable: #d8d8ca;
+  --cable-red: #d0593f;
+  color-scheme: light;
+}
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--pinned); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: var(--t-3); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--select-bg); color: var(--select-ink); }
 a { color: inherit; text-underline-offset: .22em; }
-button { font: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; cursor: pointer; }
 a, button { -webkit-tap-highlight-color: transparent; }
-a:focus-visible, button:focus-visible, main:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
-button:focus-visible { position: relative; z-index: 2; }
-img { display: block; max-width: 100%; }
-h1, h2, h3, h4, p, figure { margin: 0; }
-h1, h2, h3 { text-wrap: pretty; }
-p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+main:focus { outline: none; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, figure, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, p { text-wrap: pretty; }
 h1, h2 { font-family: var(--display); font-weight: 400; }
-em, .serif-italic { font-weight: 400; font-style: italic; }
-ul { padding: 0; list-style: none; }
+
+/* Everything is sized in rem, so big monitors get the same layout, larger. */
+@media (min-width: 1800px) { html { font-size: 112.5%; } }
+@media (min-width: 2300px) { html { font-size: 131.25%; } }
+/* On phones only the menu row stays pinned. */
+@media (max-width: 40rem) { :root { --pinned: 3rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
